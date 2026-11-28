@@ -1,14 +1,17 @@
-"ENABLED" = "Show speed button";
-"POSITION" = "Speed button position";
+"ENABLED" = "Show playback rate button";
+"POSITION" = "Playback rate button position";
 
-"PLAYBACK_SPEED" = "Playback speed";
+"PLAYBACK_SPEED" = "Playback rate";
 "CHOOSE_FROM_ORIGINAL" = "Choose from original";
 
-"YSMS_KEY" = "More speeds";
+"YSMS_KEY" = "More playback rates";
 "YSMS_KEY_DESC" = "Adds more video playback rates to the list. App restart is required.";
 
-"YSFNS_KEY" = "More speeds for native speed selector";
-"YSFNS_KEY_DESC" = "Replaces YouTube's default video speed selector with the primitive one where all custom speeds can be listed. App restart is required.";
+"YSFNS_KEY" = "More playback rates for the native selector";
+"YSFNS_KEY_DESC" = "Replaces YouTube's default playback rate selector with the primitive one where all custom playback rates can be listed. App restart is required.";
 
-"YSSS_KEY" = "Playback speed slider";
-"YSSS_KEY_DESC" = "Replaces YouTube's primitive video speed selector with a slider. App restart is required.";
+"YSSS_KEY" = "Playback rate slider";
+"YSSS_KEY_DESC" = "Replaces YouTube's primitive playback rate selector with a slider. App restart is required.";
+
+"YSFUPR_KEY" = "Frequently used playback rate";
+"YSFUPR_KEY_DESC" = "Replaces the 0.25x - 2x presets under the slider with the playback rates you use most.";

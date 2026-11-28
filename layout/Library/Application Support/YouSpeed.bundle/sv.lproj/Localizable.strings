@@ -1,0 +1,17 @@
+"ENABLED" = "Visa knapp för uppspelningshastighet";
+"POSITION" = "Placering av knappen för uppspelningshastighet";
+
+"PLAYBACK_SPEED" = "Uppspelningshastighet";
+"CHOOSE_FROM_ORIGINAL" = "Välj från den ursprungliga listan";
+
+"YSMS_KEY" = "Fler uppspelningshastigheter";
+"YSMS_KEY_DESC" = "Lägger till fler uppspelningshastigheter i listan. Omstart av appen krävs.";
+
+"YSFNS_KEY" = "Fler uppspelningshastigheter för den ursprungliga väljaren";
+"YSFNS_KEY_DESC" = "Ersätter YouTubes standardväljare för uppspelningshastighet med den enkla, där alla anpassade uppspelningshastigheter kan visas. Omstart av appen krävs.";
+
+"YSSS_KEY" = "Skjutreglage för uppspelningshastighet";
+"YSSS_KEY_DESC" = "Ersätter YouTubes enkla väljare för uppspelningshastighet med ett skjutreglage. Omstart av appen krävs.";
+
+"YSFUPR_KEY" = "Ofta använd uppspelningshastighet";
+"YSFUPR_KEY_DESC" = "Ersätter förvalen 0.25x - 2x under skjutreglaget med de uppspelningshastigheter du använder mest.";

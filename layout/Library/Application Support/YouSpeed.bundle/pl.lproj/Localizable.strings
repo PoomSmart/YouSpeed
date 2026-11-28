@@ -1,0 +1,17 @@
+"ENABLED" = "Pokaż przycisk szybkości odtwarzania";
+"POSITION" = "Położenie przycisku szybkości odtwarzania";
+
+"PLAYBACK_SPEED" = "Szybkość odtwarzania";
+"CHOOSE_FROM_ORIGINAL" = "Wybierz z oryginalnej listy";
+
+"YSMS_KEY" = "Więcej szybkości odtwarzania";
+"YSMS_KEY_DESC" = "Dodaje więcej szybkości odtwarzania do listy. Wymagane jest ponowne uruchomienie aplikacji.";
+
+"YSFNS_KEY" = "Więcej szybkości odtwarzania dla oryginalnego wyboru";
+"YSFNS_KEY_DESC" = "Zastępuje domyślny wybór szybkości odtwarzania YouTube podstawowym, na którym można wyświetlić wszystkie własne szybkości odtwarzania. Wymagane jest ponowne uruchomienie aplikacji.";
+
+"YSSS_KEY" = "Suwak szybkości odtwarzania";
+"YSSS_KEY_DESC" = "Zastępuje podstawowy wybór szybkości odtwarzania YouTube suwakiem. Wymagane jest ponowne uruchomienie aplikacji.";
+
+"YSFUPR_KEY" = "Często używana szybkość odtwarzania";
+"YSFUPR_KEY_DESC" = "Zastępuje ustawienia 0.25x - 2x pod suwakiem szybkościami odtwarzania używanymi najczęściej.";

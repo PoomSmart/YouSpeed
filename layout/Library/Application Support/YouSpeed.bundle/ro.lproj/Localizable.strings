@@ -1,0 +1,17 @@
+"ENABLED" = "Afișează butonul pentru viteza de redare";
+"POSITION" = "Poziția butonului pentru viteza de redare";
+
+"PLAYBACK_SPEED" = "Viteză de redare";
+"CHOOSE_FROM_ORIGINAL" = "Alege din lista originală";
+
+"YSMS_KEY" = "Mai multe viteze de redare";
+"YSMS_KEY_DESC" = "Adaugă mai multe viteze de redare în listă. Este necesară repornirea aplicației.";
+
+"YSFNS_KEY" = "Mai multe viteze de redare pentru selectorul original";
+"YSFNS_KEY_DESC" = "Înlocuiește selectorul implicit de viteză de redare al YouTube cu cel de bază, în care sunt afișate toate vitezele de redare personalizate. Este necesară repornirea aplicației.";
+
+"YSSS_KEY" = "Glisor pentru viteza de redare";
+"YSSS_KEY_DESC" = "Înlocuiește selectorul de bază pentru viteza de redare al YouTube cu un glisor. Este necesară repornirea aplicației.";
+
+"YSFUPR_KEY" = "Viteză de redare folosită frecvent";
+"YSFUPR_KEY_DESC" = "Înlocuiește presetările 0.25x - 2x de sub glisor cu vitezele de redare pe care le folosești cel mai des.";

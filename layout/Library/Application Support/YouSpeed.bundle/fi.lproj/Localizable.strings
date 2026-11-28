@@ -1,0 +1,17 @@
+"ENABLED" = "Näytä toistonopeuspainike";
+"POSITION" = "Toistonopeuspainikkeen sijainti";
+
+"PLAYBACK_SPEED" = "Toistonopeus";
+"CHOOSE_FROM_ORIGINAL" = "Valitse alkuperäisestä valikosta";
+
+"YSMS_KEY" = "Lisää toistonopeuksia";
+"YSMS_KEY_DESC" = "Lisää luetteloon lisää videon toistonopeuksia. Sovelluksen uudelleenkäynnistys vaaditaan.";
+
+"YSFNS_KEY" = "Lisää toistonopeuksia alkuperäiseen valitsimeen";
+"YSFNS_KEY_DESC" = "Korvaa YouTuben oletustoistonopeusvalitsimen perusvalitsimella, jossa kaikki mukautetut toistonopeudet voidaan luetella. Sovelluksen uudelleenkäynnistys vaaditaan.";
+
+"YSSS_KEY" = "Toistonopeuden liukusäädin";
+"YSSS_KEY_DESC" = "Korvaa YouTuben perustoistonopeusvalitsimen liukusäätimellä. Sovelluksen uudelleenkäynnistys vaaditaan.";
+
+"YSFUPR_KEY" = "Usein käytetty toistonopeus";
+"YSFUPR_KEY_DESC" = "Korvaa liukusäätimen alla olevat 0.25x - 2x-esiasetukset useimmin käyttämilläsi toistonopeuksilla.";

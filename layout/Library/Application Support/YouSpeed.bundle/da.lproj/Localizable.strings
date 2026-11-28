@@ -1,0 +1,17 @@
+"ENABLED" = "Vis knap til afspilningshastighed";
+"POSITION" = "Placering af knappen til afspilningshastighed";
+
+"PLAYBACK_SPEED" = "Afspilningshastighed";
+"CHOOSE_FROM_ORIGINAL" = "Vælg fra den oprindelige liste";
+
+"YSMS_KEY" = "Flere afspilningshastigheder";
+"YSMS_KEY_DESC" = "Tilføjer flere afspilningshastigheder til listen. Genstart af app er påkrævet.";
+
+"YSFNS_KEY" = "Flere afspilningshastigheder til den oprindelige vælger";
+"YSFNS_KEY_DESC" = "Erstatter YouTubes standardvælger for afspilningshastighed med den enkle, hvor alle tilpassede afspilningshastigheder kan vises. Genstart af app er påkrævet.";
+
+"YSSS_KEY" = "Skyder til afspilningshastighed";
+"YSSS_KEY_DESC" = "Erstatter YouTubes enkle vælger for afspilningshastighed med en skyder. Genstart af app er påkrævet.";
+
+"YSFUPR_KEY" = "Ofte brugt afspilningshastighed";
+"YSFUPR_KEY_DESC" = "Erstatter forudindstillingerne 0.25x - 2x under skyderen med de afspilningshastigheder, du bruger mest.";

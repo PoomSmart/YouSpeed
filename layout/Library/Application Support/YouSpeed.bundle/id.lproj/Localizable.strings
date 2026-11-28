@@ -1,0 +1,17 @@
+"ENABLED" = "Tampilkan tombol kecepatan pemutaran";
+"POSITION" = "Posisi tombol kecepatan pemutaran";
+
+"PLAYBACK_SPEED" = "Kecepatan pemutaran";
+"CHOOSE_FROM_ORIGINAL" = "Pilih dari pilihan asli";
+
+"YSMS_KEY" = "Kecepatan pemutaran lainnya";
+"YSMS_KEY_DESC" = "Menambahkan lebih banyak kecepatan pemutaran video ke daftar. Diperlukan restart aplikasi.";
+
+"YSFNS_KEY" = "Kecepatan pemutaran lainnya untuk pemilih asli";
+"YSFNS_KEY_DESC" = "Mengganti pemilih kecepatan pemutaran bawaan YouTube dengan pemilih dasar yang menampilkan semua kecepatan pemutaran khusus. Diperlukan restart aplikasi.";
+
+"YSSS_KEY" = "Penggeser kecepatan pemutaran";
+"YSSS_KEY_DESC" = "Mengganti pemilih kecepatan pemutaran dasar YouTube dengan penggeser. Diperlukan restart aplikasi.";
+
+"YSFUPR_KEY" = "Kecepatan pemutaran yang sering digunakan";
+"YSFUPR_KEY_DESC" = "Mengganti preset 0.25x - 2x di bawah penggeser dengan kecepatan pemutaran yang paling sering digunakan.";

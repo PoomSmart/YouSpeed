@@ -1,0 +1,17 @@
+"ENABLED" = "Knop voor afspeelsnelheid tonen";
+"POSITION" = "Positie van de knop voor afspeelsnelheid";
+
+"PLAYBACK_SPEED" = "Afspeelsnelheid";
+"CHOOSE_FROM_ORIGINAL" = "Kiezen uit de oorspronkelijke selectie";
+
+"YSMS_KEY" = "Meer afspeelsnelheden";
+"YSMS_KEY_DESC" = "Voegt meer afspeelsnelheden toe aan de lijst. Opnieuw opstarten van de app is vereist.";
+
+"YSFNS_KEY" = "Meer afspeelsnelheden voor de oorspronkelijke kiezer";
+"YSFNS_KEY_DESC" = "Vervangt YouTube's standaardkiezer voor afspeelsnelheid door de eenvoudige kiezer waarin alle aangepaste afspeelsnelheden worden vermeld. Opnieuw opstarten van de app is vereist.";
+
+"YSSS_KEY" = "Schuifregelaar voor afspeelsnelheid";
+"YSSS_KEY_DESC" = "Vervangt YouTube's eenvoudige kiezer voor afspeelsnelheid door een schuifregelaar. Opnieuw opstarten van de app is vereist.";
+
+"YSFUPR_KEY" = "Veelgebruikte afspeelsnelheid";
+"YSFUPR_KEY_DESC" = "Vervangt de voorinstellingen 0.25x - 2x onder de schuifregelaar door de afspeelsnelheden die je het meest gebruikt.";

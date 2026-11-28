@@ -24,8 +24,12 @@
 #define MoreSpeedKey @"YSMS"
 #define FixNativeSpeedKey @"YSFNS"
 #define SpeedSliderKey @"YSSS"
+#define FrequentlyUsedPlaybackRateKey @"YSFUPR"
+#define FrequentlyUsedPlaybackRateCountsKey @"YSFUPRCounts"
+#define FrequentlyUsedPlaybackRateStackKey @"YSFUPRStack"
 #define MIN_SPEED 0.25
 #define MAX_SPEED 5.0
+#define MAX_FREQUENT_RATES 5
 
 @interface YTMainAppControlsOverlayView (YouSpeed)
 - (void)didPressYouSpeed:(id)arg;
@@ -67,6 +71,94 @@ static BOOL SpeedSlider() {
     return [[NSUserDefaults standardUserDefaults] boolForKey:SpeedSliderKey];
 }
 
+static BOOL FrequentlyUsedPlaybackRate() {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:FrequentlyUsedPlaybackRateKey];
+}
+
+static float normalizedPlaybackRate(float rate) {
+    return roundf(rate * 100.f) / 100.f;
+}
+
+static NSString *playbackRateCountKey(float rate) {
+    return [NSString stringWithFormat:@"%.2f", normalizedPlaybackRate(rate)];
+}
+
+static NSMutableDictionary<NSString *, NSNumber *> *frequentlyUsedPlaybackRateCounts(void) {
+    static NSMutableDictionary<NSString *, NSNumber *> *counts = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+        NSDictionary *saved = [defaults dictionaryForKey:FrequentlyUsedPlaybackRateCountsKey];
+        if (saved) {
+            counts = [saved mutableCopy];
+        } else {
+            counts = [NSMutableDictionary dictionary];
+            for (NSNumber *rate in [defaults arrayForKey:FrequentlyUsedPlaybackRateStackKey]) {
+                if (![rate isKindOfClass:[NSNumber class]]) continue;
+                counts[playbackRateCountKey(rate.floatValue)] = @1;
+            }
+            if (counts.count)
+                [defaults setObject:counts forKey:FrequentlyUsedPlaybackRateCountsKey];
+        }
+    });
+    return counts;
+}
+
+static NSArray<NSNumber *> *frequentlyUsedPlaybackRates(void) {
+    NSDictionary<NSString *, NSNumber *> *counts = frequentlyUsedPlaybackRateCounts();
+    NSArray<NSString *> *keys = [counts.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString *a, NSString *b) {
+        NSInteger countA = counts[a].integerValue;
+        NSInteger countB = counts[b].integerValue;
+        if (countA != countB)
+            return countA > countB ? NSOrderedAscending : NSOrderedDescending;
+        return [a compare:b options:NSNumericSearch];
+    }];
+    NSMutableArray<NSNumber *> *rates = [NSMutableArray array];
+    for (NSString *key in keys) {
+        if (rates.count == MAX_FREQUENT_RATES) break;
+        [rates addObject:@(key.floatValue)];
+    }
+    return [rates sortedArrayUsingComparator:^NSComparisonResult(NSNumber *a, NSNumber *b) {
+        return [a compare:b];
+    }];
+}
+
+static BOOL ignoreYouSpeedPlaybackRateRecording = NO;
+static BOOL youSpeedWindowDidSetRate = NO;
+
+static void pushFrequentlyUsedPlaybackRate(float rate) {
+    if (!FrequentlyUsedPlaybackRate()) return;
+    rate = normalizedPlaybackRate(rate);
+    if (rate < MIN_SPEED) return;
+    NSMutableDictionary<NSString *, NSNumber *> *counts = frequentlyUsedPlaybackRateCounts();
+    NSString *key = playbackRateCountKey(rate);
+    counts[key] = @(counts[key].integerValue + 1);
+    [[NSUserDefaults standardUserDefaults] setObject:counts forKey:FrequentlyUsedPlaybackRateCountsKey];
+}
+
+static void commitYouSpeedWindowPlaybackRate(void) {
+    if (!youSpeedWindowDidSetRate) return;
+    youSpeedWindowDidSetRate = NO;
+    pushFrequentlyUsedPlaybackRate(currentPlaybackRate);
+}
+
+static NSArray<NSNumber *> *presetPlaybackRates(void) {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSArray<NSNumber *> *rates = frequentlyUsedPlaybackRates();
+    if (![defaults objectForKey:FrequentlyUsedPlaybackRateKey] || ![defaults objectForKey:FrequentlyUsedPlaybackRateCountsKey] || !FrequentlyUsedPlaybackRate() || rates.count == 0)
+        return @[ @0.25f, @0.5f, @1.f, @1.5f, @2.f ];
+    return rates;
+}
+
+static NSMutableArray<YTQTMButton *> *presetButtonsInView(UIView *contentView) {
+    NSMutableArray<YTQTMButton *> *buttons = [NSMutableArray array];
+    for (UIView *view in contentView.subviews) {
+        if (view.tag > 0 && view.tag < 1000 && [view isKindOfClass:%c(YTQTMButton)])
+            [buttons addObject:(YTQTMButton *)view];
+    }
+    return buttons;
+}
+
 static NSString *speedLabel(float rate) {
     NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
     formatter.numberStyle = NSNumberFormatterDecimalStyle;
@@ -87,6 +179,8 @@ static void didSelectRate(float rate) {
 %hook YTPlayerViewController
 
 - (void)setPlaybackRate:(float)rate {
+    if (!ignoreYouSpeedPlaybackRateRecording && fabsf(normalizedPlaybackRate(rate) - normalizedPlaybackRate(currentPlaybackRate)) >= 0.001f)
+        pushFrequentlyUsedPlaybackRate(rate);
     didSelectRate(rate);
     %orig;
 }
@@ -379,20 +473,10 @@ static void initializeBottomYouSpeed(YTInlinePlayerBarContainerView *view) {
     [plusButton yt_setSize:adjustButtonSize];
     [plusButton addTarget:delegate action:@selector(didPressPlusButton:) forControlEvents:UIControlEventTouchUpInside];
 
-    struct {
-        NSInteger tag;
-        NSString *title;
-    } presetSpeedConfigs[] = {
-        {'s025', @"0.25x"},
-        {'s050', @"0.5x"},
-        {'s100', @"1x"},
-        {'s150', @"1.5x"},
-        {'s200', @"2x"},
-    };
-    NSUInteger presetCount = sizeof(presetSpeedConfigs) / sizeof(presetSpeedConfigs[0]);
-
-    NSMutableArray *presetButtons = [NSMutableArray arrayWithCapacity:presetCount];
-    for (NSUInteger i = 0; i < presetCount; i++) {
+    NSArray<NSNumber *> *presetRates = presetPlaybackRates();
+    NSMutableArray *presetButtons = [NSMutableArray arrayWithCapacity:presetRates.count];
+    for (NSNumber *presetRate in presetRates) {
+        float rate = presetRate.floatValue;
         YTQTMButton *button = [%c(YTQTMButton) textButton];
         button.flatButtonHasOpaqueBackground = YES;
         button.sizeWithPaddingAndInsets = NO;
@@ -400,10 +484,10 @@ static void initializeBottomYouSpeed(YTInlinePlayerBarContainerView *view) {
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
         button.contentEdgeInsets = UIEdgeInsetsZero;
 #pragma clang diagnostic pop
-        button.tag = presetSpeedConfigs[i].tag;
+        button.tag = (NSInteger)lrintf(rate * 100.f);
         [button yt_setSize:presetButtonSize];
         [button setTitleTypeKind:21];
-        [button setTitle:presetSpeedConfigs[i].title forState:UIControlStateNormal];
+        [button setTitle:speedLabel(rate) forState:UIControlStateNormal];
         [button addTarget:delegate action:@selector(didPressSpeedPresetButton:) forControlEvents:UIControlEventTouchUpInside];
         [presetButtons addObject:button];
     }
@@ -438,12 +522,7 @@ static void initializeBottomYouSpeed(YTInlinePlayerBarContainerView *view) {
     YTQTMButton *plusButton = [contentView viewWithTag:'pbtn'];
     MDCSlider *slider = [contentView viewWithTag:'slid'];
     
-    NSMutableArray *presetButtons = [NSMutableArray array];
-    NSInteger presetTags[] = {'s025', 's050', 's100', 's150', 's200'};
-    for (int i = 0; i < 5; i++) {
-        UIView *button = [contentView viewWithTag:presetTags[i]];
-        if (button) [presetButtons addObject:button];
-    }
+    NSMutableArray<YTQTMButton *> *presetButtons = presetButtonsInView(contentView);
 
     [slider alignCenterTopToCenterTopOfView:contentView paddingY:0];
     [minLabel alignTopLeadingToBottomLeadingOfView:slider paddingX:0 paddingY:10];
@@ -452,14 +531,20 @@ static void initializeBottomYouSpeed(YTInlinePlayerBarContainerView *view) {
     [minusButton alignCenterTrailingToCenterLeadingOfView:slider paddingX:10];
     [plusButton alignCenterLeadingToCenterTrailingOfView:slider paddingX:10];
 
-    CGFloat padding = (contentView.frame.size.width - (50 * 5)) / 4;
-    CGFloat buttonY = currentValueLabel.frame.origin.y + currentValueLabel.frame.size.height + 15;
-
-    if ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft)
-        presetButtons = (NSMutableArray *)[[presetButtons reverseObjectEnumerator] allObjects];
-    for (int i = 0; i < presetButtons.count; ++i) {
-        YTQTMButton *button = presetButtons[i];
-        [button yt_setOrigin:CGPointMake(i * (padding + 50), buttonY)];
+    NSUInteger presetCount = presetButtons.count;
+    if (presetCount > 0) {
+        CGFloat buttonWidth = 50;
+        CGFloat gap = (contentView.frame.size.width - (buttonWidth * MAX_FREQUENT_RATES)) / (MAX_FREQUENT_RATES - 1);
+        if (gap < 0) gap = 0;
+        CGFloat totalWidth = presetCount * buttonWidth + (presetCount - 1) * gap;
+        CGFloat originX = (contentView.frame.size.width - totalWidth) / 2.0;
+        CGFloat buttonY = currentValueLabel.frame.origin.y + currentValueLabel.frame.size.height + 15;
+        if ([UIApplication sharedApplication].userInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft)
+            presetButtons = (NSMutableArray *)[[presetButtons reverseObjectEnumerator] allObjects];
+        for (NSUInteger i = 0; i < presetCount; ++i) {
+            YTQTMButton *button = presetButtons[i];
+            [button yt_setOrigin:CGPointMake(originX + i * (gap + buttonWidth), buttonY)];
+        }
     }
 }
 
@@ -479,12 +564,7 @@ static void initializeBottomYouSpeed(YTInlinePlayerBarContainerView *view) {
     YTQTMButton *minusButton = [contentView viewWithTag:'mbtn'];
     YTQTMButton *plusButton = [contentView viewWithTag:'pbtn'];
 
-    NSMutableArray *presetButtons = [NSMutableArray array];
-    NSInteger presetTags[] = {'s025', 's050', 's100', 's150', 's200'};
-    for (int i = 0; i < 5; ++i) {
-        YTQTMButton *button = (YTQTMButton *)[contentView viewWithTag:presetTags[i]];
-        if (button) [presetButtons addObject:button];
-    }
+    NSMutableArray<YTQTMButton *> *presetButtons = presetButtonsInView(contentView);
 
     UIColor *textColor = [colorPalette textPrimary];
     UIColor *adjustButtonBackgroundColor = [UIColor colorWithWhite:pageStyle alpha:0.2];
@@ -505,6 +585,21 @@ static void initializeBottomYouSpeed(YTInlinePlayerBarContainerView *view) {
     [slider setTrackFillColor:textColor forState:UIControlStateNormal];
 }
 
+- (void)dismiss {
+    commitYouSpeedWindowPlaybackRate();
+    %orig;
+}
+
+- (void)dismissWithCancelAction:(BOOL)action {
+    commitYouSpeedWindowPlaybackRate();
+    %orig;
+}
+
+- (void)dismissDialog {
+    commitYouSpeedWindowPlaybackRate();
+    %orig;
+}
+
 %end
 
 YouSpeedSliderAlertView *alert;
@@ -515,6 +610,7 @@ YouSpeedSliderAlertView *alert;
     NSBundle *tweakBundle = YouSpeedBundle();
     NSString *label = LOC(@"PLAYBACK_SPEED");
     NSString *chooseFromOriginalLabel = LOC(@"CHOOSE_FROM_ORIGINAL");
+    youSpeedWindowDidSetRate = NO;
     alert = [%c(YouSpeedSliderAlertView) infoDialog];
     [alert setupViews:self sliderLabel:label];
     alert.title = label;
@@ -532,7 +628,10 @@ YouSpeedSliderAlertView *alert;
 - (void)didChangePlaybackSpeed:(MDCSlider *)s {
     float rate = s.value;
     UILabel *currentValueLabel = [s.superview viewWithTag:'cvl0'];
+    ignoreYouSpeedPlaybackRateRecording = YES;
     [(id <YTVarispeedSwitchControllerDelegate>)self.delegate varispeedSwitchController:nil didSelectRate:rate];
+    ignoreYouSpeedPlaybackRateRecording = NO;
+    youSpeedWindowDidSetRate = YES;
     currentValueLabel.text = currentSpeedLabel;
 }
 
@@ -555,26 +654,7 @@ YouSpeedSliderAlertView *alert;
 %new(v@:@)
 - (void)didPressSpeedPresetButton:(YTQTMButton *)button {
     MDCSlider *slider = [button.superview viewWithTag:'slid'];
-    float newValue = 1.0;
-    switch (button.tag) {
-        case 's025':
-            newValue = 0.25;
-            break;
-        case 's050':
-            newValue = 0.5;
-            break;
-        case 's100':
-            newValue = 1.0;
-            break;
-        case 's150':
-            newValue = 1.5;
-            break;
-        case 's200':
-            newValue = 2.0;
-            break;
-    }
-
-    slider.value = newValue;
+    slider.value = button.tag / 100.f;
     [self didChangePlaybackSpeed:slider];
     [alert dismiss];
     alert = nil;
@@ -589,7 +669,7 @@ YouSpeedSliderAlertView *alert;
         AccessibilityLabelKey: @"Speed",
         SelectorKey: @"didPressYouSpeed:",
         AsTextKey: @YES,
-        ExtraBooleanKeys: @[MoreSpeedKey, FixNativeSpeedKey, SpeedSliderKey],
+        ExtraBooleanKeys: @[MoreSpeedKey, FixNativeSpeedKey, SpeedSliderKey, FrequentlyUsedPlaybackRateKey],
     });
     %init(Video);
     %init(Top);

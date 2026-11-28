@@ -1,0 +1,17 @@
+"ENABLED" = "显示倍速按钮";
+"POSITION" = "倍速按钮位置";
+
+"PLAYBACK_SPEED" = "倍速";
+"CHOOSE_FROM_ORIGINAL" = "从原始选项中选择";
+
+"YSMS_KEY" = "更多倍速";
+"YSMS_KEY_DESC" = "在列表中添加更多视频倍速。需要重启应用。";
+
+"YSFNS_KEY" = "为原生选择器添加更多倍速";
+"YSFNS_KEY_DESC" = "将 YouTube 的默认倍速选择器替换为可列出所有自定义倍速的基本选择器。需要重启应用。";
+
+"YSSS_KEY" = "倍速滑块";
+"YSSS_KEY_DESC" = "将 YouTube 的基本倍速选择器替换为滑块。需要重启应用。";
+
+"YSFUPR_KEY" = "常用倍速";
+"YSFUPR_KEY_DESC" = "用你最常用的倍速替换滑块下方的 0.25x - 2x 预设。";

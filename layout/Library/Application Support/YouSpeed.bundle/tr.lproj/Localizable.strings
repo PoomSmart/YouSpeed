@@ -1,0 +1,17 @@
+"ENABLED" = "Oynatma hızı düğmesini göster";
+"POSITION" = "Oynatma hızı düğmesinin konumu";
+
+"PLAYBACK_SPEED" = "Oynatma hızı";
+"CHOOSE_FROM_ORIGINAL" = "Özgün seçeneklerden seç";
+
+"YSMS_KEY" = "Daha fazla oynatma hızı";
+"YSMS_KEY_DESC" = "Listeye daha fazla video oynatma hızı ekler. Uygulamanın yeniden başlatılması gerekiyor.";
+
+"YSFNS_KEY" = "Yerel seçici için daha fazla oynatma hızı";
+"YSFNS_KEY_DESC" = "YouTube'un varsayılan oynatma hızı seçicisini, tüm özel oynatma hızlarının listelenebildiği temel seçiciyle değiştirir. Uygulamanın yeniden başlatılması gerekiyor.";
+
+"YSSS_KEY" = "Oynatma hızı kaydırıcısı";
+"YSSS_KEY_DESC" = "YouTube'un temel oynatma hızı seçicisini bir kaydırıcıyla değiştirir. Uygulamanın yeniden başlatılması gerekiyor.";
+
+"YSFUPR_KEY" = "Sık kullanılan oynatma hızı";
+"YSFUPR_KEY_DESC" = "Kaydırıcının altındaki 0.25x - 2x hazır ayarlarını en sık kullandığınız oynatma hızlarıyla değiştirir.";

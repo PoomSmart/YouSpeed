@@ -1,14 +1,17 @@
-"ENABLED" = "Hiển thị nút tốc độ";
-"POSITION" = "Vị trí nút tốc độ";
+"ENABLED" = "Hiện nút tốc độ phát";
+"POSITION" = "Vị trí nút tốc độ phát";
 
-"PLAYBACK_SPEED" = "Tốc độ phát lại";
+"PLAYBACK_SPEED" = "Tốc độ phát";
 "CHOOSE_FROM_ORIGINAL" = "Chọn từ bộ chọn gốc";
 
-"YSMS_KEY" = "Thêm tốc độ";
-"YSMS_KEY_DESC" = "Thêm nhiều tốc độ phát video vào danh sách. Cần khởi động lại ứng dụng.";
+"YSMS_KEY" = "Thêm tốc độ phát";
+"YSMS_KEY_DESC" = "Thêm nhiều tốc độ phát video vào danh sách. Yêu cầu khởi động lại ứng dụng.";
 
-"YSFNS_KEY" = "Thêm tốc độ cho bộ chọn tốc độ gốc";
-"YSFNS_KEY_DESC" = "Thay thế bộ chọn tốc độ video mặc định của YouTube bằng bộ chọn đơn giản nơi tất cả các tốc độ tùy chỉnh có thể được liệt kê. Cần khởi động lại ứng dụng.";
+"YSFNS_KEY" = "Thêm tốc độ phát cho bộ chọn gốc";
+"YSFNS_KEY_DESC" = "Thay bộ chọn tốc độ phát mặc định của YouTube bằng bộ chọn cơ bản, nơi liệt kê mọi tốc độ phát tùy chỉnh. Yêu cầu khởi động lại ứng dụng.";
 
-"YSSS_KEY" = "Thanh trượt tốc độ phát lại";
-"YSSS_KEY_DESC" = "Thay thế bộ chọn tốc độ video nguyên thủy của YouTube bằng một thanh trượt. Cần khởi động lại ứng dụng.";
+"YSSS_KEY" = "Thanh trượt tốc độ phát";
+"YSSS_KEY_DESC" = "Thay bộ chọn tốc độ phát cơ bản của YouTube bằng thanh trượt. Yêu cầu khởi động lại ứng dụng.";
+
+"YSFUPR_KEY" = "Tốc độ phát dùng thường xuyên";
+"YSFUPR_KEY_DESC" = "Thay các mức 0.25x - 2x dưới thanh trượt bằng các tốc độ phát bạn dùng nhiều nhất.";

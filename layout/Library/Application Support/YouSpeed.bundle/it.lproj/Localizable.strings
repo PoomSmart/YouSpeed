@@ -1,0 +1,17 @@
+"ENABLED" = "Mostra il pulsante della velocità di riproduzione";
+"POSITION" = "Posizione del pulsante della velocità di riproduzione";
+
+"PLAYBACK_SPEED" = "Velocità di riproduzione";
+"CHOOSE_FROM_ORIGINAL" = "Scegli dalla selezione originale";
+
+"YSMS_KEY" = "Altre velocità di riproduzione";
+"YSMS_KEY_DESC" = "Aggiunge altre velocità di riproduzione all'elenco. È necessario riavviare l'app.";
+
+"YSFNS_KEY" = "Altre velocità di riproduzione per il selettore originale";
+"YSFNS_KEY_DESC" = "Sostituisce il selettore di velocità di riproduzione predefinito di YouTube con quello di base, in cui sono elencate tutte le velocità di riproduzione personalizzate. È necessario riavviare l'app.";
+
+"YSSS_KEY" = "Cursore della velocità di riproduzione";
+"YSSS_KEY_DESC" = "Sostituisce il selettore di base della velocità di riproduzione di YouTube con un cursore. È necessario riavviare l'app.";
+
+"YSFUPR_KEY" = "Velocità di riproduzione frequente";
+"YSFUPR_KEY_DESC" = "Sostituisce le preimpostazioni 0.25x - 2x sotto il cursore con le velocità di riproduzione che usi di più.";

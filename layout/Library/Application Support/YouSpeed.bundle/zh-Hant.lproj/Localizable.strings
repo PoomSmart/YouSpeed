@@ -1,0 +1,17 @@
+"ENABLED" = "顯示播放速度按鈕";
+"POSITION" = "播放速度按鈕位置";
+
+"PLAYBACK_SPEED" = "播放速度";
+"CHOOSE_FROM_ORIGINAL" = "從原始選項中選擇";
+
+"YSMS_KEY" = "更多播放速度";
+"YSMS_KEY_DESC" = "在清單中加入更多影片播放速度。需要重新啟動應用程式。";
+
+"YSFNS_KEY" = "為原生選擇器加入更多播放速度";
+"YSFNS_KEY_DESC" = "將 YouTube 的預設播放速度選擇器替換為可列出所有自訂播放速度的基本選擇器。需要重新啟動應用程式。";
+
+"YSSS_KEY" = "播放速度滑桿";
+"YSSS_KEY_DESC" = "將 YouTube 的基本播放速度選擇器替換為滑桿。需要重新啟動應用程式。";
+
+"YSFUPR_KEY" = "常用播放速度";
+"YSFUPR_KEY_DESC" = "以最常使用的播放速度，取代滑桿下方的 0.25x - 2x 預設。";

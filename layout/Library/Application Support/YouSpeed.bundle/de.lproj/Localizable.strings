@@ -1,0 +1,17 @@
+"ENABLED" = "Schaltfläche für Wiedergabegeschwindigkeit anzeigen";
+"POSITION" = "Position der Schaltfläche für Wiedergabegeschwindigkeit";
+
+"PLAYBACK_SPEED" = "Wiedergabegeschwindigkeit";
+"CHOOSE_FROM_ORIGINAL" = "Aus der Originalauswahl wählen";
+
+"YSMS_KEY" = "Weitere Wiedergabegeschwindigkeiten";
+"YSMS_KEY_DESC" = "Fügt der Liste weitere Wiedergabegeschwindigkeiten hinzu. Ein Neustart der App ist erforderlich.";
+
+"YSFNS_KEY" = "Weitere Wiedergabegeschwindigkeiten für die Originalauswahl";
+"YSFNS_KEY_DESC" = "Ersetzt YouTubes Standardauswahl der Wiedergabegeschwindigkeit durch die einfache Auswahl, in der alle eigenen Wiedergabegeschwindigkeiten aufgeführt werden. Ein Neustart der App ist erforderlich.";
+
+"YSSS_KEY" = "Schieberegler für die Wiedergabegeschwindigkeit";
+"YSSS_KEY_DESC" = "Ersetzt YouTubes einfache Auswahl der Wiedergabegeschwindigkeit durch einen Schieberegler. Ein Neustart der App ist erforderlich.";
+
+"YSFUPR_KEY" = "Häufig verwendete Wiedergabegeschwindigkeit";
+"YSFUPR_KEY_DESC" = "Ersetzt die Vorgaben 0.25x - 2x unter dem Schieberegler durch die Wiedergabegeschwindigkeiten, die du am häufigsten verwendest.";

@@ -1,0 +1,17 @@
+"ENABLED" = "Afficher le bouton de vitesse de lecture";
+"POSITION" = "Position du bouton de vitesse de lecture";
+
+"PLAYBACK_SPEED" = "Vitesse de lecture";
+"CHOOSE_FROM_ORIGINAL" = "Choisir depuis la sélection d'origine";
+
+"YSMS_KEY" = "Plus de vitesses de lecture";
+"YSMS_KEY_DESC" = "Ajoute d'autres vitesses de lecture à la liste. Le redémarrage de l'application est requis.";
+
+"YSFNS_KEY" = "Plus de vitesses de lecture pour le sélecteur d'origine";
+"YSFNS_KEY_DESC" = "Remplace le sélecteur de vitesse de lecture par défaut de YouTube par le sélecteur simple, où toutes les vitesses de lecture personnalisées peuvent être listées. Le redémarrage de l'application est requis.";
+
+"YSSS_KEY" = "Curseur de vitesse de lecture";
+"YSSS_KEY_DESC" = "Remplace le sélecteur simple de vitesse de lecture de YouTube par un curseur. Le redémarrage de l'application est requis.";
+
+"YSFUPR_KEY" = "Vitesse de lecture fréquente";
+"YSFUPR_KEY_DESC" = "Remplace les préréglages 0.25x - 2x sous le curseur par les vitesses de lecture que vous utilisez le plus.";

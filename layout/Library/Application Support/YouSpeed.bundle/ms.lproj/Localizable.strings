@@ -1,0 +1,17 @@
+"ENABLED" = "Tunjukkan butang kelajuan main balik";
+"POSITION" = "Kedudukan butang kelajuan main balik";
+
+"PLAYBACK_SPEED" = "Kelajuan main balik";
+"CHOOSE_FROM_ORIGINAL" = "Pilih daripada pilihan asal";
+
+"YSMS_KEY" = "Lebih banyak kelajuan main balik";
+"YSMS_KEY_DESC" = "Menambah lebih banyak kelajuan main balik video pada senarai. Mula semula aplikasi diperlukan.";
+
+"YSFNS_KEY" = "Lebih banyak kelajuan main balik untuk pemilih asal";
+"YSFNS_KEY_DESC" = "Menggantikan pemilih kelajuan main balik lalai YouTube dengan pemilih asas yang menyenaraikan semua kelajuan main balik tersuai. Mula semula aplikasi diperlukan.";
+
+"YSSS_KEY" = "Peluncur kelajuan main balik";
+"YSSS_KEY_DESC" = "Menggantikan pemilih kelajuan main balik asas YouTube dengan peluncur. Mula semula aplikasi diperlukan.";
+
+"YSFUPR_KEY" = "Kelajuan main balik yang kerap digunakan";
+"YSFUPR_KEY_DESC" = "Menggantikan pratetap 0.25x - 2x di bawah peluncur dengan kelajuan main balik yang paling kerap digunakan.";

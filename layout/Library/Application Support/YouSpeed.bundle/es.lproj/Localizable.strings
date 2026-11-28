@@ -1,0 +1,17 @@
+"ENABLED" = "Mostrar el botón de velocidad de reproducción";
+"POSITION" = "Posición del botón de velocidad de reproducción";
+
+"PLAYBACK_SPEED" = "Velocidad de reproducción";
+"CHOOSE_FROM_ORIGINAL" = "Elegir desde la selección original";
+
+"YSMS_KEY" = "Más velocidades de reproducción";
+"YSMS_KEY_DESC" = "Añade más velocidades de reproducción a la lista. Se requiere reiniciar la aplicación.";
+
+"YSFNS_KEY" = "Más velocidades de reproducción para el selector original";
+"YSFNS_KEY_DESC" = "Sustituye el selector de velocidad de reproducción predeterminado de YouTube por el selector básico, donde se pueden listar todas las velocidades de reproducción personalizadas. Se requiere reiniciar la aplicación.";
+
+"YSSS_KEY" = "Control deslizante de velocidad de reproducción";
+"YSSS_KEY_DESC" = "Sustituye el selector básico de velocidad de reproducción de YouTube por un control deslizante. Se requiere reiniciar la aplicación.";
+
+"YSFUPR_KEY" = "Velocidad de reproducción frecuente";
+"YSFUPR_KEY_DESC" = "Sustituye los preajustes 0.25x - 2x bajo el control deslizante por las velocidades de reproducción que más usas.";

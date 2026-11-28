@@ -1,0 +1,17 @@
+"ENABLED" = "Lejátszási sebesség gomb megjelenítése";
+"POSITION" = "Lejátszási sebesség gomb helye";
+
+"PLAYBACK_SPEED" = "Lejátszási sebesség";
+"CHOOSE_FROM_ORIGINAL" = "Választás az eredeti listából";
+
+"YSMS_KEY" = "További lejátszási sebességek";
+"YSMS_KEY_DESC" = "További lejátszási sebességeket ad a listához. Az alkalmazás újraindítása szükséges.";
+
+"YSFNS_KEY" = "További lejátszási sebességek az eredeti választóhoz";
+"YSFNS_KEY_DESC" = "A YouTube alapértelmezett lejátszási sebesség választóját az egyszerű választóra cseréli, amely felsorolja az összes egyéni lejátszási sebességet. Az alkalmazás újraindítása szükséges.";
+
+"YSSS_KEY" = "Lejátszási sebesség csúszka";
+"YSSS_KEY_DESC" = "A YouTube egyszerű lejátszási sebesség választóját csúszkára cseréli. Az alkalmazás újraindítása szükséges.";
+
+"YSFUPR_KEY" = "Gyakran használt lejátszási sebesség";
+"YSFUPR_KEY_DESC" = "A csúszka alatti 0.25x - 2x előbeállításokat a leggyakrabban használt lejátszási sebességekre cseréli.";

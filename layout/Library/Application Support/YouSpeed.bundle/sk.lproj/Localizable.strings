@@ -1,0 +1,17 @@
+"ENABLED" = "Zobraziť tlačidlo rýchlosti prehrávania";
+"POSITION" = "Poloha tlačidla rýchlosti prehrávania";
+
+"PLAYBACK_SPEED" = "Rýchlosť prehrávania";
+"CHOOSE_FROM_ORIGINAL" = "Vybrať z pôvodného zoznamu";
+
+"YSMS_KEY" = "Ďalšie rýchlosti prehrávania";
+"YSMS_KEY_DESC" = "Pridá do zoznamu ďalšie rýchlosti prehrávania. Vyžaduje sa reštart aplikácie.";
+
+"YSFNS_KEY" = "Ďalšie rýchlosti prehrávania pre pôvodný výber";
+"YSFNS_KEY_DESC" = "Nahradí predvolený výber rýchlosti prehrávania YouTube základným, v ktorom sú uvedené všetky vlastné rýchlosti prehrávania. Vyžaduje sa reštart aplikácie.";
+
+"YSSS_KEY" = "Posuvník rýchlosti prehrávania";
+"YSSS_KEY_DESC" = "Nahradí základný výber rýchlosti prehrávania YouTube posuvníkom. Vyžaduje sa reštart aplikácie.";
+
+"YSFUPR_KEY" = "Často používaná rýchlosť prehrávania";
+"YSFUPR_KEY_DESC" = "Nahradí predvoľby 0.25x - 2x pod posuvníkom rýchlosťami prehrávania, ktoré používate najčastejšie.";
